@@ -1,0 +1,119 @@
+// Fonts
+@import url("https://fonts.googleapis.com/css?family=Nunito");
+
+// Variables
+@import "variables";
+
+// Bootstrap
+@import "~bootstrap/scss/bootstrap";
+@import "~@fortawesome/fontawesome-free/css/all.css";
+
+/*--全体共通--*/
+html {
+  height: 100%;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+}
+
+/*--ログイン・ユーザー登録--*/
+.icon-circle {
+  width: 10em;
+  height: 10em;
+}
+
+.login-card-width {
+  width: 35em;
+  height: 38em;
+}
+
+.border-gray {
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+/* ここから自分で追加 :入力欄のアイコン高さを合わす*/
+
+ /*input-groupはlabelタグを使用している為、高さは子要素ごとに異なる。
+ align-items: stretchを指定し入力欄(input)の高さに合わせてアイコン側も同じ高さまで引き伸ばす
+ さらに入力欄に行間をとる*/
+.input-group {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 1rem;
+}
+
+ /*input-group-pretend(アイコン側のラッパー）は
+ デフォルトでは高さが揃わない為、flexにして親要素の高さを正しく受け取れるようにする*/
+ /*.input-group-prepend {
+  display: flex;
+ }*/
+
+ /*input-group-text(アイコン背景部分)をflexにし、
+ align-items: centerでアイコンを上下中央に配置する。
+ height: 100％に指定することで入力欄と同じ高さになるようにしている*/
+
+ .input-group-text {
+  display: flex;
+  align-items: center;
+  /*height: 100%;*/
+ } 
+
+ .input-group > .form-control {
+  height: auto;
+ }
+ /* ここまで自分で追加 */
+
+/*--メモ投稿画面--*/
+#memo-title,
+#memo-content {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  outline: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#memo-title {
+  white-space: nowrap;
+  min-height: 2em;
+  font-size: 1.8em;
+}
+
+#memo-content {
+  box-sizing: border-box;
+  font-size: 1.2em;
+  resize: none;
+  overflow-y: auto;
+  height: 85%;
+}
+
+#memo-content textarea {
+  height: 100%;
+}
+
+#memo-menu {
+  min-height: 1em;
+  width: 100%;
+  font-size: 1.8em;
+  text-align: right;
+}
+
+.left-memo-menu {
+  min-height: 2em;
+}
+
+.left-memo-title {
+  min-height: 2em;
+}
+
+.left-memo-list {
+  overflow-y: auto;
+  height: 85%;
+  padding-bottom: 3em;
+  word-break: break-all;
+}
